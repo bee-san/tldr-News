@@ -192,7 +192,7 @@ function TFIDF(documents){
             max3Sent = key;
         }
     }
-    return ("<br>" + "•" + max_sentence + "<br><br>" + "•" + max2Sent + "<br><br>" + "•" + max3Sent);
+    return [max_sentence, max2Sent, max3Sent];
 }
 
 // get all text from .story-body within p tags on a BBC news web article
@@ -202,4 +202,9 @@ function TFIDF(documents){
 // get all text from .story-body within p tags on a BBC news web article
 let $article = $('.story-body').find('p').text();
 // insert text into body of document
-let insert = $('.story-body').prepend(TFIDF($article));
+// as text, not as HTML: a sentence can have a < or a tag in it
+let summary = $('<div>');
+for (const sentence of TFIDF($article)){
+    summary.append($('<p>').text("•" + sentence));
+}
+let insert = $('.story-body').prepend(summary);
